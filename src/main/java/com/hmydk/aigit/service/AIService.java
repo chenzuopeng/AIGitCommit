@@ -23,6 +23,22 @@ public interface AIService {
 
     boolean checkNecessaryModuleConfigIsRight();
 
+    /**
+     * Extra request headers for providers that need more than Bearer authentication
+     * (for example OpenCode Go's {@code x-api-key} and session headers).
+     */
+    default Map<String, String> requestHeaders(String apiKey) {
+        return Map.of();
+    }
+
+    /**
+     * Whether to send the default {@code Authorization: Bearer {apiKey}} header.
+     * Providers that authenticate with another header override this to {@code false}.
+     */
+    default boolean addBearerAuthorization() {
+        return true;
+    }
+
 
     default Pair<Boolean, String> validateConfig(Map<String, String> config) {
         HttpURLConnection connection = null;
@@ -30,7 +46,8 @@ public interface AIService {
             ApiKeySettings settings = ApiKeySettings.getInstance();
             String reasoningEffort = settings == null ? null : settings.getReasoningEffort();
             connection = OpenAIUtil.getHttpURLConnection(config.get("url"), config.get("module"),
-                    config.get("apiKey"), "hi", reasoningEffort);
+                    config.get("apiKey"), "hi", reasoningEffort,
+                    requestHeaders(config.get("apiKey")), addBearerAuthorization());
             if (connection.getResponseCode() != 200) {
                 // 读取错误响应
                 StringBuilder response = new StringBuilder();

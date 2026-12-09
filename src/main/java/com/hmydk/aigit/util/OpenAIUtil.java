@@ -21,6 +21,7 @@ import java.net.ProxySelector;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class OpenAIUtil {
@@ -52,6 +53,12 @@ public class OpenAIUtil {
 
     public static @NotNull HttpURLConnection getHttpURLConnection(String url, String module, String apiKey,
             String textContent, String reasoningEffort) throws IOException {
+        return getHttpURLConnection(url, module, apiKey, textContent, reasoningEffort, Map.of(), true);
+    }
+
+    public static @NotNull HttpURLConnection getHttpURLConnection(String url, String module, String apiKey,
+            String textContent, String reasoningEffort, Map<String, String> extraHeaders,
+            boolean addBearerAuthorization) throws IOException {
         String jsonInputString = buildRequestBody(module, textContent, true, reasoningEffort);
 
         URI uri = URI.create(url);
@@ -60,7 +67,10 @@ public class OpenAIUtil {
         connection.setRequestMethod("POST");
         connection.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
         connection.setRequestProperty("Accept-Charset", "UTF-8");
-        connection.setRequestProperty("Authorization", "Bearer " + apiKey);
+        if (addBearerAuthorization) {
+            connection.setRequestProperty("Authorization", "Bearer " + apiKey);
+        }
+        extraHeaders.forEach(connection::setRequestProperty);
         connection.setDoOutput(true);
         CommonUtil.applyRequestTimeout(connection);
 
@@ -90,6 +100,12 @@ public class OpenAIUtil {
 
     public static void getAIResponseStream(String client, String content, Consumer<String> onNext,
             Consumer<Throwable> onError, Runnable onComplete) throws Exception {
+        getAIResponseStream(client, content, onNext, onError, onComplete, Map.of(), true);
+    }
+
+    public static void getAIResponseStream(String client, String content, Consumer<String> onNext,
+            Consumer<Throwable> onError, Runnable onComplete, Map<String, String> extraHeaders,
+            boolean addBearerAuthorization) throws Exception {
         ApiKeySettings settings = ApiKeySettings.getInstance();
         String selectedModule = settings.getSelectedModule();
         ApiKeySettings.ModuleConfig moduleConfig = settings.getModuleConfigs().get(client);
@@ -103,7 +119,8 @@ public class OpenAIUtil {
         }
 
         String reasoningEffort = settings.getReasoningEffort();
-        HttpURLConnection connection = getHttpURLConnection(url, modelToUse, apiKey, content, reasoningEffort);
+        HttpURLConnection connection = getHttpURLConnection(url, modelToUse, apiKey, content, reasoningEffort,
+                extraHeaders, addBearerAuthorization);
         if (connection.getResponseCode() != 200) {
             // 读取错误响应
             StringBuilder response = new StringBuilder();
