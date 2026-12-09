@@ -63,7 +63,7 @@
         <![CDATA[
         <h3>2.2.2-czp</h3>
         <ul>
-            <li>Add OpenCode Go provider support with <code>x-api-key</code> authentication and automatic <code>x-opencode-session</code> headers.</li>
+            <li>Add OpenCode Go provider support with OpenAI-compatible Bearer authentication and automatic <code>x-opencode-session</code> headers.</li>
             <li>Add Claude (Anthropic) as an official provider using the Messages API (<a href="https://github.com/HMYDK/AIGitCommit/issues/82">#82</a>).</li>
             <li>Add an optional <code>reasoning_effort</code> setting for OpenAI-format providers (<a href="https://github.com/HMYDK/AIGitCommit/issues/92">#92</a>).</li>
             <li>Make the request timeout and the maximum prompt size configurable (<a href="https://github.com/HMYDK/AIGitCommit/issues/96">#96</a>).</li>

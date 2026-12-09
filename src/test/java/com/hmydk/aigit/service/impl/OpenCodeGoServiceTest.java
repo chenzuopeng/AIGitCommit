@@ -29,17 +29,18 @@ class OpenCodeGoServiceTest {
     }
 
     @Test
-    void requestHeadersCarryApiKeyAndSessionWithoutBearer() {
+    void requestHeadersCarrySessionAndKeepBearerAuthorization() {
         OpenCodeGoService service = new OpenCodeGoService();
         Map<String, String> headers = service.requestHeaders("sk-test");
 
-        assertEquals("sk-test", headers.get("x-api-key"));
+        assertFalse(headers.containsKey("x-api-key"),
+                "OpenCode Go authenticates with Authorization: Bearer, not x-api-key");
         assertTrue(headers.get("x-opencode-session").matches("idea-git-commit-gen-\\d+-\\d{3}"));
-        assertFalse(service.addBearerAuthorization());
+        assertTrue(service.addBearerAuthorization());
     }
 
     @Test
     void requestHeadersTolerateNullApiKey() {
-        assertEquals("", new OpenCodeGoService().requestHeaders(null).get("x-api-key"));
+        assertTrue(new OpenCodeGoService().requestHeaders(null).containsKey("x-opencode-session"));
     }
 }

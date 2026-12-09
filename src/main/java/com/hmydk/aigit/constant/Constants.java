@@ -226,7 +226,7 @@ public class Constants {
                     "</html>";
             case OpenCodeGo -> "<html>" +
                     "<li>OpenCode Go subscription using the <a href='https://opencode.ai/zen'>OpenAI-compatible chat-completions API</a>.</li>" +
-                    "<li>Paste the OpenCode Zen API key; it is sent in the <code>x-api-key</code> header.</li>" +
+                    "<li>Paste the OpenCode Zen API key; it is sent as an <code>Authorization: Bearer</code> token.</li>" +
                     "<li>Enter the model ID manually. The default endpoint is https://opencode.ai/zen/go/v1/chat/completions.</li>" +
                     "<li>The plugin automatically adds the required <code>x-opencode-session</code> header.</li>" +
                     "</html>";

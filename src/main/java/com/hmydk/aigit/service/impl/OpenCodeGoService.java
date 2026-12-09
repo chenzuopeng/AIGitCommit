@@ -1,6 +1,5 @@
 package com.hmydk.aigit.service.impl;
 
-import com.hmydk.aigit.config.ApiKeySettings;
 import com.hmydk.aigit.constant.Constants;
 import com.hmydk.aigit.service.AIService;
 import com.hmydk.aigit.util.OpenAIUtil;
@@ -13,15 +12,14 @@ import java.util.function.Consumer;
 /**
  * OpenCode Go subscription service.
  *
- * <p>Uses the OpenAI chat-completions protocol but authenticates with the
- * {@code x-api-key} header instead of {@code Authorization: Bearer}. Every
- * request also carries a fresh {@code x-opencode-session} header of the form
+ * <p>Uses the OpenAI chat-completions protocol, including the standard
+ * {@code Authorization: Bearer {apiKey}} header. Every request also carries a
+ * fresh {@code x-opencode-session} header of the form
  * {@code idea-git-commit-gen-{epoch millis}-{3 digits}}.</p>
  */
 public class OpenCodeGoService implements AIService {
 
     static final String SESSION_HEADER = "x-opencode-session";
-    static final String API_KEY_HEADER = "x-api-key";
     private static final String SESSION_PREFIX = "idea-git-commit-gen-";
 
     @Override
@@ -37,10 +35,8 @@ public class OpenCodeGoService implements AIService {
     @Override
     public void generateCommitMessageStream(String content, Consumer<String> onNext,
             Consumer<Throwable> onError, Runnable onComplete) throws Exception {
-        ApiKeySettings.ModuleConfig config = ApiKeySettings.getInstance().getModuleConfigs().get(Constants.OpenCodeGo);
-        String apiKey = config == null || config.getApiKey() == null ? "" : config.getApiKey();
         OpenAIUtil.getAIResponseStream(Constants.OpenCodeGo, content, onNext, onError, onComplete,
-                requestHeaders(apiKey), false);
+                requestHeaders(""), true);
     }
 
     @Override
@@ -50,13 +46,7 @@ public class OpenCodeGoService implements AIService {
 
     @Override
     public Map<String, String> requestHeaders(String apiKey) {
-        return Map.of(API_KEY_HEADER, apiKey == null ? "" : apiKey,
-                SESSION_HEADER, newSessionId());
-    }
-
-    @Override
-    public boolean addBearerAuthorization() {
-        return false;
+        return Map.of(SESSION_HEADER, newSessionId());
     }
 
     static String newSessionId() {

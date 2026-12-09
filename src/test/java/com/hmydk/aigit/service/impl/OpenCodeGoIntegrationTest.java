@@ -85,9 +85,9 @@ public class OpenCodeGoIntegrationTest extends BasePlatformTestCase {
         assertTrue(result.getRight(), result.getLeft());
 
         Map<String, List<String>> headers = takeCaptured();
-        assertEquals("test-key", first(headers, "x-api-key"));
+        assertEquals("Bearer test-key", first(headers, "Authorization"));
+        assertNull(first(headers, "x-api-key"));
         assertTrue(first(headers, "x-opencode-session").matches("idea-git-commit-gen-\\d+-\\d{3}"));
-        assertNull(first(headers, "Authorization"));
     }
 
     public void testStreamingSendsHeadersAndParsesSseContent() throws Exception {
@@ -100,9 +100,9 @@ public class OpenCodeGoIntegrationTest extends BasePlatformTestCase {
         assertEquals("feat: opencode go", String.join("", chunks));
         assertTrue(completed[0]);
         Map<String, List<String>> headers = takeCaptured();
-        assertEquals("test-key", first(headers, "x-api-key"));
+        assertEquals("Bearer test-key", first(headers, "Authorization"));
+        assertNull(first(headers, "x-api-key"));
         assertTrue(first(headers, "x-opencode-session").matches("idea-git-commit-gen-\\d+-\\d{3}"));
-        assertNull(first(headers, "Authorization"));
     }
 
     public void testEachRequestUsesAFreshSessionValue() throws Exception {
