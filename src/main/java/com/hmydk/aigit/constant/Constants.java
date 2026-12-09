@@ -122,6 +122,7 @@ public class Constants {
     public static final String Ollama = "Ollama";
     public static final String OpenAI_API = "OpenAI API";
     public static final String OpenAI_Compatible = "OpenAI Compatible";
+    public static final String OpenCodeGo = "OpenCode Go";
     public static final String 阿里云百炼 = "阿里云百炼(Model Hub)";
     public static final String SiliconFlow = "SiliconFlow(Model Hub)";
     public static final String OpenRouter = "OpenRouter";
@@ -130,7 +131,7 @@ public class Constants {
     public static final String VolcEngine = "火山引擎(VolcEngine)";
     public static final String Kimi = "Kimi(Moonshot AI)";
     public static final String[] LLM_CLIENTS = {
-            Gemini, Anthropic, DeepSeek, OpenAI_API, OpenAI_Compatible, OpenRouter, OrcaRouter, Ollama,
+            Gemini, Anthropic, DeepSeek, OpenAI_API, OpenAI_Compatible, OpenCodeGo, OpenRouter, OrcaRouter, Ollama,
             阿里云百炼, SiliconFlow, VolcEngine, CloudflareWorkersAI, Kimi
     };
 
@@ -141,6 +142,7 @@ public class Constants {
             put(Anthropic, new String[]{"claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5", "claude-fable-5-2"});
             put(OpenAI_API, new String[]{""});
             put(OpenAI_Compatible, new String[]{""});
+            put(OpenCodeGo, new String[]{""});
             put(SiliconFlow, new String[]{"deepseek-ai/DeepSeek-V3", "deepseek-ai/DeepSeek-V2.5", "Qwen/Qwen2.5-Coder-32B-Instruct"});
             put(Ollama, new String[]{"qwen2.5:14b", "llama3.2:3b"});
             put(CloudflareWorkersAI,
@@ -166,6 +168,7 @@ public class Constants {
             put(Ollama, new ApiKeySettings.ModuleConfig("http://localhost:11434/api/generate", ""));
             put(OpenAI_API, new ApiKeySettings.ModuleConfig("https://{host}/v1/chat/completions", ""));
             put(OpenAI_Compatible, new ApiKeySettings.ModuleConfig("https://{host}/v1/chat/completions", "", ""));
+            put(OpenCodeGo, new ApiKeySettings.ModuleConfig("https://opencode.ai/zen/go/v1/chat/completions", ""));
             put(阿里云百炼, new ApiKeySettings.ModuleConfig("https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions", ""));
             put(SiliconFlow, new ApiKeySettings.ModuleConfig("https://api.siliconflow.cn/v1/chat/completions", ""));
             put(CloudflareWorkersAI, new ApiKeySettings.ModuleConfig(
@@ -187,6 +190,7 @@ public class Constants {
             put(Constants.SiliconFlow, "https://cloud.siliconflow.cn/i/lszKPlCW");
             put(Constants.OpenAI_API, "https://platform.openai.com/docs/overview");
             put(Constants.OpenAI_Compatible, "https://platform.openai.com/docs/overview");
+            put(Constants.OpenCodeGo, "https://opencode.ai/zen");
             put(Constants.VolcEngine, "https://www.volcengine.com/docs/82379");
             put(Constants.OpenRouter, "https://openrouter.ai/settings/keys");
             put(Constants.OrcaRouter, "https://docs.orcarouter.ai/introduction");
@@ -219,6 +223,12 @@ public class Constants {
             case OpenAI_Compatible -> "<html>" +
                     "<li>Use this option for providers that support the <a href=\"https://platform.openai.com/docs/api-reference/chat\">OpenAI-compatible API</a>.</li>" +
                     "<li>Specify the full endpoint URL, for example: https://{host}/v1/chat/completions, along with your provider’s API key.</li>" +
+                    "</html>";
+            case OpenCodeGo -> "<html>" +
+                    "<li>OpenCode Go subscription using the <a href='https://opencode.ai/zen'>OpenAI-compatible chat-completions API</a>.</li>" +
+                    "<li>Paste the OpenCode Zen API key; it is sent in the <code>x-api-key</code> header.</li>" +
+                    "<li>Enter the model ID manually. The default endpoint is https://opencode.ai/zen/go/v1/chat/completions.</li>" +
+                    "<li>The plugin automatically adds the required <code>x-opencode-session</code> header.</li>" +
                     "</html>";
             case CloudflareWorkersAI -> "<html>" +
                     "<li>Please refer to the <a href='https://developers.cloudflare.com/workers-ai/get-started/rest-api'>official documentation</a> for details</li>"

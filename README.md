@@ -40,6 +40,7 @@ Project prompt files must contain the `{diff}` placeholder and may use `{languag
 - [DeepSeek](https://platform.deepseek.com/api_keys)
 - [OpenAI API](https://developers.openai.com/api/docs)
 - OpenAI-compatible providers with a custom endpoint, API key, and model ID
+- [OpenCode Go](https://opencode.ai/zen) (OpenAI-compatible subscription; sends the required x-opencode-session header automatically)
 - [OpenRouter](https://openrouter.ai/)
 - [Ollama](https://ollama.com/)
 - [Alibaba Cloud Model Studio (百炼)](https://help.aliyun.com/zh/model-studio/get-api-key)

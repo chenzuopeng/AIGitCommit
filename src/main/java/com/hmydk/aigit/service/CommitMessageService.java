@@ -13,6 +13,7 @@ import com.hmydk.aigit.service.impl.KimiService;
 import com.hmydk.aigit.service.impl.OllamaService;
 import com.hmydk.aigit.service.impl.OpenAIAPIService;
 import com.hmydk.aigit.service.impl.OpenAICompatibleService;
+import com.hmydk.aigit.service.impl.OpenCodeGoService;
 import com.hmydk.aigit.service.impl.OpenRouterService;
 import com.hmydk.aigit.service.impl.OrcaRouterService;
 import com.hmydk.aigit.service.impl.SiliconFlowService;
@@ -128,6 +129,7 @@ public class CommitMessageService {
             case Constants.DeepSeek -> new DeepSeekAPIService();
             case Constants.OpenAI_API -> new OpenAIAPIService();
             case Constants.OpenAI_Compatible -> new OpenAICompatibleService();
+            case Constants.OpenCodeGo -> new OpenCodeGoService();
             case Constants.CloudflareWorkersAI -> new CloudflareWorkersAIService();
             case Constants.阿里云百炼 -> new AliYunBaiLianService();
             case Constants.SiliconFlow -> new SiliconFlowService();

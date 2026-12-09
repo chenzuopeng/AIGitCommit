@@ -10,6 +10,7 @@ import com.hmydk.aigit.context.FileChange;
 import com.hmydk.aigit.context.FileChangeType;
 import com.hmydk.aigit.context.ProjectInfo;
 import com.hmydk.aigit.service.impl.AnthropicService;
+import com.hmydk.aigit.service.impl.OpenCodeGoService;
 import com.hmydk.aigit.service.impl.OrcaRouterService;
 import org.junit.jupiter.api.Test;
 
@@ -47,6 +48,19 @@ class CommitMessageServiceTest {
     @Test
     void resolvesAnthropicService() {
         assertTrue(CommitMessageService.getAIService(Constants.Anthropic) instanceof AnthropicService);
+    }
+
+    @Test
+    void providesOpenCodeGoDefaults() {
+        assertTrue(List.of(Constants.LLM_CLIENTS).contains(Constants.OpenCodeGo));
+        assertArrayEquals(new String[]{""}, Constants.CLIENT_MODULES.get(Constants.OpenCodeGo));
+        assertEquals("https://opencode.ai/zen/go/v1/chat/completions",
+                Constants.moduleConfigs.get(Constants.OpenCodeGo).getUrl());
+    }
+
+    @Test
+    void resolvesOpenCodeGoService() {
+        assertTrue(CommitMessageService.getAIService(Constants.OpenCodeGo) instanceof OpenCodeGoService);
     }
 
     @Test
